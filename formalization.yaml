@@ -1,0 +1,133 @@
+version: "v0.4"
+
+project:
+  name: "A Proof of Bellissard’s Dimension Conjecture"
+  description: >-
+    The Hausdorff dimension of the full spectrum of the critical almost Mathieu
+    operator is constant for Lebesgue-almost every frequency in (0,1).
+    One full-measure set works simultaneously for all phases. This development
+    proves Theorem 1.1 of the accompanying preprint; it does not determine
+    the common dimension.
+  authors: ["Xiarui Zhan"]
+  responsible_maintainers: ["Xiarui Zhan"]
+  license: Apache-2.0
+
+classification:
+  arxiv: ["cond-mat.dis-nn", "math.SP"]
+  msc2020: ["47B36", "47A10", "28A78", "37A44"]
+
+sources:
+  - title: "A Proof of Bellissard’s Dimension Conjecture"
+    authors: ["Xiarui Zhan"]
+    id: "https://hexagonmath.org/abs/2612.05867v1"
+    type: paper
+    location: "Theorem 1.1; see also Section 10"
+    relationship: formalizes
+    license: CC-BY-4.0
+    author_endorsement: participated
+    note: >-
+      This preprint and the accompanying Lean development were produced in the same
+      research project. This submission uses its publicly released proof and is
+      not a second independent proof or a claim of priority.
+  - title: "Almost sure lower bound for the Hausdorff dimension of the spectrum of critical AMO"
+    authors: ["Yanhui Qu","Pengyu Wang"]
+    id: "https://arxiv.org/abs/2611.33930v1"
+    type: paper
+    relationship: background
+    note: >-
+      Remark 1.2(i) states the question; Theorem 1.1 supplies an external lower bound for Corollary 1.2 only.
+  - title: "Critical almost Mathieu operator: hidden singularity, gap continuity, and the Hausdorff dimension of the spectrum"
+    authors: ["Simon Becker","Svetlana Jitomirskaya","Igor Krasovsky"]
+    id: "https://arxiv.org/abs/1909.04429v2"
+    type: paper
+    relationship: background
+    note: >-
+      The external upper bound is used for Corollary 1.2, not in the Lean theorem.
+  - title: "On the abominable properties of the almost Mathieu operator with well-approximated frequencies"
+    authors: ["Artur Avila","Yoram Last","Mira Shamis","Qi Zhou"]
+    id: "https://doi.org/10.1215/00127094-2023-0022"
+    type: paper
+    relationship: background
+    note: >-
+      Exceptional frequencies illustrate why the almost-everywhere qualifier matters.
+  - title: "On the difference equations with periodic coefficients"
+    authors: ["Vladimir Buslaev","Alexander Fedotov"]
+    id: "https://arxiv.org/abs/math-ph/0206020"
+    type: paper
+    relationship: background
+    note: >-
+      Background on periodic difference equations.
+  - title: "Monodromization method in the theory of almost-periodic equations"
+    authors: ["A. A. Fedotov"]
+    id: "https://doi.org/10.1090/S1061-0022-2014-01292-7"
+    type: paper
+    relationship: background
+    note: >-
+      Background on monodromization.
+  - title: "Linear-network model for magnetic breakdown in two dimensions"
+    authors: ["W. G. Chambers"]
+    id: "https://doi.org/10.1103/PhysRev.140.A135"
+    type: paper
+    relationship: background
+    note: >-
+      Background on the rational-frequency spectral formula.
+
+related_formalizations:
+  - id: "https://github.com/xiaruizhan/physics/tree/5e7bfb1df4795791ee66060ce5175dc4bf132bd4/preprints/papers/A%20Proof%20of%20Bellissard%E2%80%99s%20Dimension%20Conjecture/build/anc"
+    relationship: builds-on
+    note: >-
+      The original public release of this same formalization by Xiarui Zhan.
+      The 362 proof modules, including AA_Statement, are unchanged. This repository
+      adds the isolated Challenge, registration metadata and preflight configuration.
+      The earlier diagnostic scripts are available at the pinned source link.
+
+status:
+  scope: >-
+    The full complex spectrum of the bounded operator on complex bilateral l2,
+    not any spectral measure. The quantifiers are one constant in [0,1], almost
+    every frequency with respect to restricted Lebesgue measure, then every real
+    phase. Corollary 1.2 and its two external bounds are outside this formalization.
+    The counts refer to the proof, excluding the deliberate Challenge placeholder.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models: []
+      tool_setup: >-
+        Author-directed agents developed the argument, wrote and checked the Lean
+        proof, drafted the manuscript and prepared this registry adaptation.
+        Exact model revisions were not recorded here.
+  notes: >-
+    The author directed the work of OpenAI Codex agents, which developed the mathematical proof, wrote the Lean formalization, and drafted the manuscript. The author understands the main steps of the proof. The author takes full responsibility for the correctness of the results presented in this paper.
+
+fidelity:
+  divergences: >-
+    No known change in mathematical content relative to Theorem 1.1.
+    The statement uses an almost-everywhere quantifier instead of naming a conull
+    set, an extended nonnegative real bounded above by one, and a continuous
+    complex-linear operator determined uniquely by its coordinates. There are no
+    extra hypotheses. Intermediate declarations need not follow the paper line by line.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex agents"]
+  notes: >-
+    The author understands the main steps of the proof. No claim is made that
+    every detail has been reviewed by a human. The local statement comparison,
+    axiom checks and Lean kernel replay are not independent human peer review.
+    No claim of novelty is made on the basis of these checks.
+
+alignment:
+  statements:
+    - source: "Hexagon 2612.05867v1, Theorem 1.1"
+      lean: critical_almostMathieu_dimension
+      module: AA_Statement
+      status: proved
+      note: >-
+        The coordinate identity fixes the two nearest-neighbor shifts and the
+        critical potential 2 cos(2π(nα+θ)). The existential operator is exhibited
+        by the proof. The bound c ≤ 1 excludes infinity.
